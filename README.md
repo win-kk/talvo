@@ -1,58 +1,45 @@
-# WKK Project Standard (WPS)
+# Talvo
 
-A practical, tool-independent standard for building and maintaining software, AI, and automation projects with consistent engineering quality.
+**Learn it. Prove it. Share it.**
 
-WPS works with single-agent and multi-agent workflows, and can be used with any coding assistant or development environment.
+Talvo is a proposed peer-powered skill development network connecting personalised learning, practical missions, evidence-based skills, and human collaboration.
 
-## Start here
+> Project status: discovery and planning. This repository does not yet contain a working Talvo application. Product assumptions and technical choices are provisional until validated and approved.
 
-1. Read [STANDARD.md](STANDARD.md) to understand the principles and project lifecycle.
-2. Copy the six files in [templates/](templates/) into a new project.
-3. Adapt the documents to the project's actual scope; keep them concise.
-4. Follow the [project initialization checklist](checklists/project-init.md), then the code-review and release checklists in [checklists/](checklists/).
-5. Use the [AI project kickoff prompt](prompts/project-kickoff.md) with your preferred coding assistant.
-6. Keep [TASKS.md](templates/TASKS.md) current as work progresses.
+## The problem we want to solve
+Learning content is abundant, but turning learning into demonstrable ability is fragmented. Learners need help deciding what to practise, completing meaningful work, receiving useful feedback, and showing credible evidence of what they can do.
 
-## Core project documents
+## Product direction
+1. Discover a skill goal and map current abilities and gaps.
+2. Follow practical, adaptive missions.
+3. Submit evidence such as a project, website, design, or written work.
+4. Receive transparent rubric-based feedback, with AI assistance and human review where appropriate.
+5. Build a shareable Skill Passport that explains the evidence and assessment method.
+6. Contribute missions, reviews, and collaboration to the community.
 
-| File | Purpose |
-|---|---|
-| `AGENTS.md` | Instructions and operating rules for AI agents and contributors |
-| `README.md` | Human-facing overview, setup, and usage |
-| `PRODUCT.md` | Problem, users, requirements, features, and roadmap |
-| `ARCHITECTURE.md` | System structure, data, APIs, security, and integrations |
-| `DEVELOPMENT.md` | Coding, Git, testing, CI/CD, and deployment practices |
-| `TASKS.md` | Priorities, progress, blockers, and next actions |
+## MVP hypothesis
+Start with one learner segment and one skill domain. Validate a narrow end-to-end loop: goal → Skill Map → mission → evidence → feedback → shareable Passport.
 
-## Principles
+The initial scope may include basic skill discovery, a small mission library, evidence submission, limited AI-assisted rubric evaluation, basic peer review, and a minimal Creator Studio.
 
-- **Tool-independent:** rules describe outcomes and workflows, not a specific AI product.
-- **Human-owned:** people remain accountable for product direction and consequential decisions.
-- **Evidence-based:** inspect the repository and verify claims; do not invent requirements or results.
-- **Incremental:** prefer small, reviewable changes over broad rewrites.
-- **Secure by default:** protect secrets, user data, and production systems.
-- **Minimal documentation:** document what helps people build, operate, and maintain the project.
+Payments, cash withdrawals, advanced collaboration matching, employer/university integrations, and blockchain are out of scope until separately validated.
 
-## Project lifecycle
+## Repository guide
+- AGENTS.md — contributor and AI-agent instructions.
+- PRODUCT.md — product problem, users, scope, requirements, and success measures.
+- ARCHITECTURE.md — conceptual system boundaries and unresolved technical choices.
+- DEVELOPMENT.md — development principles and future engineering workflow.
+- TASKS.md — current status, discovery work, and readiness gates.
+- docs/ — supporting product and technical specifications.
+- STANDARD.md, templates/, checklists/, prompts/, examples/ — retained WKK Project Standard reference materials.
 
-Discovery → Planning → Design → Implementation → Verification → Release → Maintenance.
+## Working principles
+- Evidence over badges and unsupported claims.
+- Transparent assessment methods and limitations.
+- Private evidence by default; explicit consent for sharing and AI processing.
+- Small, accessible, achievable learning missions.
+- AI is advisory unless a specific validated check supports stronger claims.
+- Human ownership of consequential product, security, and privacy decisions.
 
-Use the approval gates in `STANDARD.md` for risky or irreversible work, including destructive database changes, security/authentication changes, major architecture changes, and expensive external operations.
-
-## Repository layout
-
-- `STANDARD.md` — the WPS standard and lifecycle.
-- `AGENTS.md` — instructions for contributors working on this standard repository.
-- `templates/` — the six reusable project-document templates.
-- `checklists/` — practical project initialization, review, and release checklists.
-- `prompts/` — reusable prompts for AI-assisted project planning and kickoff.
-- `examples/` — an example showing how to apply the standard.
-
-## Versioning
-
-WPS uses semantic versioning:
-- **Major:** incompatible changes to the standard.
-- **Minor:** backward-compatible additions or substantial new guidance.
-- **Patch:** clarifications, corrections, and small improvements.
-
-See [STANDARD.md](STANDARD.md) for the complete standard.
+## Current next step
+Validate the initial learner segment, skill domain, and core problem before authorising application implementation. See PRODUCT.md, docs/DISCOVERY.md, and TASKS.md.
