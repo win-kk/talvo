@@ -7,7 +7,7 @@
 4. Separate verified facts, assumptions, and open decisions.
 
 ## Project status and guardrails
-Talvo is currently in discovery and planning. Do not claim that an application, integration, database, deployment, or feature exists unless repository evidence confirms it. Do not start substantial application implementation until the product and technical readiness gate is approved.
+Talvo is currently in discovery and planning. AWS Amplify is the selected cloud platform. Do not claim that an application, AWS resource, database, integration, or deployment exists unless repository or AWS evidence confirms it. Do not start substantial application implementation until the product and technical readiness gate is approved.
 
 ## Product principles
 - Build a peer-powered skill development network, not merely a video-course marketplace.
@@ -18,6 +18,7 @@ Talvo is currently in discovery and planning. Do not claim that an application, 
 - Keep learner evidence private by default and require explicit consent for sharing or AI processing.
 
 ## Engineering rules
+- Follow the approved AWS Amplify direction documented in ARCHITECTURE.md and its ADR; do not silently reintroduce Vercel/Supabase.
 - Preserve existing WKK Project Standard reference materials.
 - Do not invent requirements, APIs, files, credentials, research findings, tests, or deployment results.
 - Prefer small, reviewable changes and follow approved architecture.
