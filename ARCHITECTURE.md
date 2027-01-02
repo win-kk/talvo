@@ -1,9 +1,21 @@
 # Talvo — Architecture
 
-**Status:** Conceptual design only. No stack, schema, API contract, or deployment topology is approved.
+**Status:** AWS Amplify selected as the cloud platform. Detailed service configuration, schema, API contracts, and deployment topology remain to be designed.
 
 ## Goals
 Deliver a narrow learning-to-evidence loop with low operational overhead; protect private evidence and connected-account permissions; make assessment explainable and reviewable; isolate AI providers and storage integrations; and support incremental growth without premature distributed systems.
+
+## Selected platform direction
+AWS Amplify is the chosen cloud platform. For a new project, evaluate the current Amplify Gen 3 experience first; do not assume older Gen 2 setup instructions apply unchanged. AWS documentation currently describes an integrated path combining managed hosting, PostgreSQL, sign-in, and a data API, with infrastructure defined from repository files. Confirm availability, supported regions, pricing, limits, and maturity of each required capability in the team's AWS account before building on it.
+
+- Web hosting and Git-based deployments: AWS Amplify.
+- Application framework: Next.js + TypeScript remains the candidate.
+- Backend: prefer Amplify-managed backend capabilities where they meet requirements; use AWS-native services through supported integrations when necessary.
+- File evidence: choose a private object-storage approach with short-lived access and explicit sharing controls.
+- Asynchronous evaluation: design a durable job/queue workflow; select the AWS service only after checking retry, idempotency, timeout, and cost requirements.
+- AI: provider/model selection remains open; isolate it behind an application gateway.
+
+Official references: [Amplify for Next.js](https://docs.aws.amazon.com/amplify/latest/userguide/ssr-amplify-support.html), [Amplify backend](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-backend.html).
 
 ## Logical components
 - Web experience: onboarding, Skill Map, mission player, submission, review, Passport, Creator Studio.
@@ -17,7 +29,7 @@ Deliver a narrow learning-to-evidence loop with low operational overhead; protec
 - AI gateway: prompt/version management, model selection, structured outputs, safety checks, and usage limits.
 - Operations: observability, rate limits, backups, and admin tools.
 
-These are logical boundaries, not a mandate for separate services. A modular monolith is a reasonable MVP candidate.
+These are logical boundaries, not a mandate for separate services. A modular monolith is the MVP preference.
 
 ## Main data flows
 **Learning:** goal/profile input → skill map recommendation → mission selection → mission progress.
@@ -28,19 +40,17 @@ These are logical boundaries, not a mandate for separate services. A modular mon
 
 **Creator publishing:** draft mission → rubric/accessibility checks → moderation → versioned publication.
 
-## Candidate technology direction
-A TypeScript web stack such as Next.js, managed Postgres/auth/storage such as Supabase, and serverless hosting such as Vercel may fit a small team. This is a candidate, not a decision. Validate team familiarity, RLS and authorization, storage and backups, background jobs, AI provider terms/cost, deployment limits, and exit paths.
-
-A relational database can represent the initial skill graph using relationship tables. A dedicated graph database is not required for the MVP unless measured needs justify it.
+## Data and access design
+Use PostgreSQL/relational modelling for the initial skill graph unless measured requirements justify another store. Define ownership and row/resource-level authorization explicitly. Verify how Amplify's auth identity maps to database authorization and test cross-user access. Do not assume generated CRUD access rules are sufficient for private evidence or complex review workflows.
 
 ## Security and privacy
-Enforce authorization server-side; never trust client-supplied user IDs or balances. Apply least privilege and row-level access controls. Keep evidence private and use short-lived signed URLs. Treat URLs, files, repositories, prompts, and AI output as untrusted. Request only necessary GitHub scopes. Never execute submitted code on the main app server. Define audit, deletion, retention, backup, and incident processes before launch.
+Enforce authorization server-side; never trust client-supplied user IDs or balances. Keep evidence private and use short-lived signed URLs. Treat URLs, files, repositories, prompts, and AI output as untrusted. Request only necessary GitHub scopes. Never execute submitted code on the main app server. Define audit, deletion, retention, backup, and incident processes before launch. Apply least-privilege IAM roles and separate development, staging, and production environments.
 
 ## Reliability
-Define timeouts, retries, idempotency, rate limits, backups, restore objectives, alerting, and graceful degradation. AI provider failure must not lose submissions; evaluation should be retryable and status-visible.
+Define timeouts, retries, idempotency, rate limits, backups, restore objectives, alerting, and graceful degradation. AI provider failure must not lose submissions; evaluation should be durable, retryable, and status-visible.
 
 ## Unresolved decisions
-Initial domain, stack, hosting, auth methods, evidence formats, AI provider, job orchestration, schema, API style, analytics, email, moderation, and Passport visibility defaults remain open.
+Amplify Gen 3 account/region fit; exact auth options; PostgreSQL schema and migration workflow; evidence storage; async job/queue service; AI provider; API boundaries; analytics; email; moderation; backup/restore; cost budgets; and Passport visibility defaults remain to be confirmed.
 
 ## Architecture decision records
-Create ADRs only after consequential decisions are made. Record context, options, decision, consequences, owner, and date under docs/adr/.
+See docs/adr/0001-aws-amplify-platform.md. Create further ADRs only after consequential decisions are made. Record context, options, decision, consequences, owner, and date under docs/adr/.
