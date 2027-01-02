@@ -1,6 +1,6 @@
 # Talvo — Tasks and Project Status
 
-**Overall status:** Discovery and documentation. Application implementation is not approved.
+**Overall status:** Discovery and documentation. AWS Amplify is the selected cloud platform. Application implementation is not approved.
 
 ## Planning completed
 - [x] Confirm repository and default branch.
@@ -8,6 +8,8 @@
 - [x] Establish working product positioning and hypothesis.
 - [x] Define provisional MVP boundaries and major risks.
 - [x] Draft conceptual architecture and supporting specifications.
+- [x] Select AWS Amplify as the cloud platform direction.
+- [x] Record the platform choice in an architecture decision record.
 
 ## Discovery — next
 - [ ] Select one initial learner segment and one skill domain.
@@ -24,13 +26,15 @@
 - [ ] Decide initial language and accessibility requirements.
 - [ ] Define public/private defaults and account deletion expectations.
 
-## Technical readiness
-- [ ] Compare candidate stacks against team skills, cost, security, and operational constraints.
-- [ ] Approve architecture and record consequential decisions as ADRs.
-- [ ] Validate auth, authorization, storage, and background evaluation.
-- [ ] Define logical schema and migration strategy.
-- [ ] Define API contracts and integration permissions.
-- [ ] Define test, CI, backup, monitoring, and deployment plans.
+## AWS technical readiness
+- [ ] Confirm Amplify generation and service availability in the selected AWS account/region.
+- [ ] Confirm Next.js version and supported hosting adapter/build configuration.
+- [ ] Design authentication and database authorization policies.
+- [ ] Design private evidence storage and safe sharing.
+- [ ] Choose durable asynchronous evaluation workflow.
+- [ ] Define environments, IAM roles, secrets, budgets, logs, backups, and restore tests.
+- [ ] Confirm service quotas and expected monthly cost.
+- [ ] Define logical schema, migrations, and API contracts.
 
 ## First implementation milestone — not yet authorised
 - [ ] Build one learner journey from goal to mission to evidence submission.
@@ -41,7 +45,7 @@
 
 ## Blockers
 - No validated initial segment/domain.
-- No approved stack or schema.
+- Detailed AWS resource architecture and cost envelope are not yet approved.
 - No approved AI provider or evaluation quality baseline.
 - No creator/reviewer supply model.
 - No approved payments or creator payout design.
