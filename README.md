@@ -4,7 +4,7 @@
 
 Talvo is a proposed peer-powered skill development network connecting personalised learning, practical missions, evidence-based skills, and human collaboration.
 
-> Project status: discovery and planning. This repository does not yet contain a working Talvo application. AWS Amplify is the selected cloud platform; detailed resource choices and implementation remain subject to the architecture plan.
+> Project status: discovery and planning. The AWS-first architecture is selected and documented, but the application and cloud resources have not yet been created.
 
 ## The problem we want to solve
 Learning content is abundant, but turning learning into demonstrable ability is fragmented. Learners need help deciding what to practise, completing meaningful work, receiving useful feedback, and showing credible evidence of what they can do.
@@ -24,18 +24,25 @@ The initial scope may include basic skill discovery, a small mission library, ev
 
 Payments, cash withdrawals, advanced collaboration matching, employer/university integrations, and blockchain are out of scope until separately validated.
 
-## Technology direction
-- **Cloud platform:** AWS Amplify (current Amplify Gen 3 direction).
-- **Frontend:** Next.js + TypeScript remains the candidate application framework.
-- **Backend:** Evaluate Amplify-managed backend capabilities and AWS-native services against Talvo's data, auth, storage, and async evaluation requirements.
-- **AI:** Provider and model are not selected.
+## Selected technology architecture
+- **Cloud platform:** AWS Amplify Gen 3.
+- **Application:** Next.js + TypeScript.
+- **Core backend:** Amplify-managed PostgreSQL, authentication, and Data API.
+- **Evidence storage:** private Amazon S3, accessed through server-authorised, short-lived upload/download URLs.
+- **Custom processing:** AWS Lambda.
+- **Durable evaluation jobs:** Amazon SQS with Lambda workers, introduced for asynchronous assessment.
+- **AI:** Amazon Bedrock behind a server-side AI gateway; select the model only after quality, region, privacy, and cost evaluation.
+- **Operations:** Amazon CloudWatch and AWS Budgets.
+- **Deployment:** GitHub → AWS Amplify, with isolated preview and production environments.
 
-See ARCHITECTURE.md and docs/adr/0001-aws-amplify-platform.md. AWS Amplify supports Git-based deployment and Next.js hosting; current AWS documentation describes an integrated path for hosting, PostgreSQL, and sign-in. Exact service selection, region availability, quotas, and cost must be verified before implementation.
+This is a modular monolith, not a microservices architecture. Use Amplify's integrated capabilities first and add AWS services only for clear requirements. Do not provision a separate Cognito, RDS, API Gateway, or container platform unless a documented limitation justifies it.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md), [ADR 0001](docs/adr/0001-aws-amplify-platform.md), and [ADR 0002](docs/adr/0002-aws-first-mvp-architecture.md).
 
 ## Repository guide
 - AGENTS.md — contributor and AI-agent instructions.
 - PRODUCT.md — product problem, users, scope, requirements, and success measures.
-- ARCHITECTURE.md — conceptual system boundaries and chosen cloud direction.
+- ARCHITECTURE.md — selected system architecture and service boundaries.
 - DEVELOPMENT.md — development principles and future engineering workflow.
 - TASKS.md — current status, discovery work, and readiness gates.
 - docs/ — supporting product and technical specifications.
@@ -50,4 +57,4 @@ See ARCHITECTURE.md and docs/adr/0001-aws-amplify-platform.md. AWS Amplify suppo
 - Human ownership of consequential product, security, and privacy decisions.
 
 ## Current next step
-Validate the initial learner segment, skill domain, and core problem; then confirm the detailed AWS service architecture and cost envelope before authorising application implementation. See PRODUCT.md, docs/DISCOVERY.md, and TASKS.md.
+Validate the initial learner segment, skill domain, and core problem. Then complete AWS account/region, security, cost, and implementation readiness checks before scaffolding the application. No AWS resources or paid services are authorised or confirmed as created.
